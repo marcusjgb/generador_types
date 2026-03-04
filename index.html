@@ -1,0 +1,99 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Generador TYPE Oracle</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="header-row">
+        <div>
+          <h1 data-i18n="title">Generador de TYPE Oracle</h1>
+          <p data-i18n="subtitle">Crea un TYPE con campos, tipos y precisión. Luego genera el output con indentación.</p>
+        </div>
+        <div class="lang">
+          <button class="btn ghost" data-lang="es">ES</button>
+          <button class="btn ghost" data-lang="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="card">
+      <label class="label" for="typeName" data-i18n="typeNameLabel">Nombre del TYPE</label>
+      <input id="typeName" class="input" placeholder="MiTipo" data-i18n-placeholder="typeNamePlaceholder" />
+      <p id="errors" class="errors" aria-live="polite"></p>
+
+      <div class="controls">
+        <button id="addField" class="btn" data-i18n="addField">+ Agregar campo</button>
+        <div class="toggle">
+          <span data-i18n="formatLabel">Formato:</span>
+          <label><input type="radio" name="case" value="original" checked> <span data-i18n="caseOriginal">Original</span></label>
+          <label><input type="radio" name="case" value="upper"> <span data-i18n="caseUpper">MAYÚSCULA</span></label>
+          <label><input type="radio" name="case" value="lower"> <span data-i18n="caseLower">minúscula</span></label>
+        </div>
+      </div>
+
+      <div class="table">
+        <div class="row head">
+          <span></span>
+          <span data-i18n="colName">Nombre</span>
+          <span data-i18n="colType">Tipo</span>
+          <span data-i18n="colLength">Longitud</span>
+          <span data-i18n="colPrecision">Precisión</span>
+          <span data-i18n="colScale">Escala</span>
+          <span data-i18n="colCollection">Colección</span>
+          <span data-i18n="colSize">Tamaño</span>
+          <span></span>
+        </div>
+        <div id="fields"></div>
+      </div>
+
+      <div class="actions">
+        <button id="generate" class="btn primary" data-i18n="generate">Generar TYPE</button>
+        <button id="clear" class="btn ghost" data-i18n="clear">Limpiar</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <label class="label" for="output" data-i18n="outputLabel">Output</label>
+      <textarea id="output" class="output" rows="12" readonly></textarea>
+      <div class="actions">
+        <button id="copy" class="btn" data-i18n="copy">Copiar</button>
+        <button id="download" class="btn" data-i18n="download">Descargar .sql</button>
+      </div>
+    </section>
+  </main>
+
+  <template id="fieldRow">
+    <div class="row">
+      <span class="handle" title="Arrastrar" data-i18n-title="drag">⋮⋮</span>
+      <input class="input" data-key="name" placeholder="campo" data-i18n-placeholder="fieldNamePlaceholder" />
+      <select class="input" data-key="type">
+        <option value="VARCHAR2">VARCHAR2</option>
+        <option value="CHAR">CHAR</option>
+        <option value="NUMBER">NUMBER</option>
+        <option value="DATE">DATE</option>
+        <option value="TIMESTAMP">TIMESTAMP</option>
+        <option value="CLOB">CLOB</option>
+        <option value="BLOB">BLOB</option>
+      </select>
+      <input class="input" data-key="length" placeholder="30" data-i18n-placeholder="lengthPlaceholder" />
+      <input class="input" data-key="precision" placeholder="10" data-i18n-placeholder="precisionPlaceholder" />
+      <input class="input" data-key="scale" placeholder="2" data-i18n-placeholder="scalePlaceholder" />
+      <select class="input" data-key="collection">
+        <option value="" data-i18n="collectionNone">Ninguna</option>
+        <option value="VARRAY">VARRAY</option>
+        <option value="TABLE">TABLE</option>
+      </select>
+      <input class="input" data-key="collectionSize" placeholder="50" data-i18n-placeholder="collectionSizePlaceholder" />
+      <button class="btn ghost" data-action="remove" data-i18n="remove">Quitar</button>
+    </div>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
